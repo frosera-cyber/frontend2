@@ -2,99 +2,117 @@ import Link from "next/link";
 
 export default function HomePage() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-slate-950 text-white flex flex-col justify-between">
-      {/* Subtle Security Grid & Ambient Glows */}
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_70%_60%_at_50%_0%,#000_70%,transparent_100%)] opacity-25" />
-      <div className="pointer-events-none absolute -top-24 left-1/3 h-96 w-96 rounded-full bg-emerald-500/20 blur-3xl" />
-      <div className="pointer-events-none absolute bottom-10 right-1/4 h-96 w-96 rounded-full bg-cyan-500/15 blur-3xl" />
+    <main className="relative min-h-screen overflow-hidden bg-[#09090B] text-zinc-100 flex flex-col justify-between selection:bg-amber-500/30 selection:text-amber-200">
+      {/* Unique Diagonal Mesh & Warm Copper/Amber Glows */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#27272A_1px,transparent_1px)] [background-size:24px_24px] opacity-40" />
+      <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 h-[28rem] w-[42rem] rounded-full bg-gradient-to-tr from-amber-600/20 via-orange-500/15 to-rose-600/10 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-0 right-10 h-80 w-80 rounded-full bg-amber-500/10 blur-3xl" />
 
       {/* Top Navigation Bar */}
-      <header className="relative z-10 max-w-6xl w-full mx-auto px-6 py-6 flex items-center justify-between border-b border-white/10">
-        <div className="flex items-center gap-2.5">
-          <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-slate-950 font-black shadow-lg shadow-emerald-500/25">
-            PP
+      <header className="relative z-10 max-w-6xl w-full mx-auto px-6 py-5 flex items-center justify-between border-b border-zinc-800/80 backdrop-blur-md">
+        <div className="flex items-center gap-3">
+          <div className="h-10 w-10 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600 p-[1px] shadow-lg shadow-orange-500/20">
+            <div className="h-full w-full rounded-[11px] bg-zinc-950 flex items-center justify-center font-black text-sm tracking-tighter text-amber-400">
+              PP
+            </div>
           </div>
-          <span className="text-xl font-extrabold tracking-tight text-white">
-            Pinoy<span className="text-emerald-400">Pie</span>
-          </span>
+          <div className="flex flex-col">
+            <span className="text-xl font-extrabold tracking-tight leading-none text-white">
+              Pinoy<span className="text-amber-400">Pie</span>
+            </span>
+            <span className="text-[10px] uppercase tracking-[0.2em] text-zinc-500 font-semibold mt-0.5">
+              Access Vault
+            </span>
+          </div>
         </div>
 
         <div className="flex items-center gap-3">
           <Link
             href="/login"
-            className="px-4 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 transition"
+            className="px-4 py-2 rounded-xl text-sm font-medium text-zinc-300 hover:text-amber-300 hover:bg-zinc-900 border border-transparent hover:border-zinc-800 transition"
           >
             Sign In
           </Link>
           <Link
             href="/register"
-            className="px-4 py-2 rounded-xl text-sm font-semibold text-slate-950 bg-emerald-400 hover:bg-emerald-300 transition shadow-md shadow-emerald-500/20"
+            className="px-4 py-2 rounded-xl text-sm font-bold text-zinc-950 bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 transition shadow-md shadow-orange-500/25"
           >
-            Get Started
+            Request Access
           </Link>
         </div>
       </header>
 
       {/* Center Hero Section */}
       <section className="relative z-10 max-w-5xl mx-auto px-6 text-center my-auto py-16">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 mb-6">
-          <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-          PinoyPie • Access Management Portal
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest bg-amber-500/10 border border-amber-500/25 text-amber-300 mb-6">
+          <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
+          PinoyPie • Identity & Access Governance
         </div>
 
-        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight">
-          Control User Roles &{" "}
-          <span className="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">
-            Access Permissions
+        <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.12] text-white">
+          Precision Control for{" "}
+          <span className="bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400 bg-clip-text text-transparent">
+            Roles & Permissions
           </span>
         </h1>
 
-        <p className="mt-5 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-          Centralized platform ng PinoyPie para sa pamamahala ng user accounts, role assignments, at system security controls sa isang malinis at mabilis na dashboard.
+        <p className="mt-5 text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto leading-relaxed">
+          Sentralisadong Access Management platform ng PinoyPie. Pamahalaan ang user privileges, security clearance, at system roles nang may bilis at kumpletong kontrol.
         </p>
 
         {/* CTA Buttons */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
           <Link
             href="/register"
-            className="px-7 py-3.5 rounded-2xl font-bold text-slate-950 bg-gradient-to-r from-emerald-400 to-cyan-400 hover:opacity-95 hover:scale-[1.02] transition shadow-xl shadow-emerald-500/25"
+            className="px-7 py-3.5 rounded-2xl font-bold text-zinc-950 bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 hover:opacity-95 hover:scale-[1.02] transition shadow-xl shadow-orange-600/25"
           >
             Create Access Account
           </Link>
           <Link
             href="/login"
-            className="px-7 py-3.5 rounded-2xl font-semibold text-white bg-white/5 border border-white/15 hover:bg-white/10 transition"
+            className="px-7 py-3.5 rounded-2xl font-semibold text-zinc-200 bg-zinc-900/90 border border-zinc-800 hover:border-amber-500/40 hover:text-amber-300 transition"
           >
-            Open Admin Portal
+            Enter Admin Console
           </Link>
         </div>
 
-        {/* Feature Highlights */}
-        <div className="mt-14 grid grid-cols-1 sm:grid-cols-3 gap-4 text-left">
-          <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-sm">
-            <div className="text-emerald-400 font-bold text-sm mb-1">01 • Role-Based Access</div>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              Magtalaga ng Admin, Manager, o Staff roles nang may malinaw na access boundaries.
+        {/* Feature Cards with Warm Copper Borders */}
+        <div className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-5 text-left">
+          <div className="group p-6 rounded-2xl bg-zinc-900/60 border border-zinc-800/90 hover:border-amber-500/40 transition backdrop-blur-sm">
+            <div className="inline-block px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-400 font-mono text-xs font-bold mb-3">
+              01 // RBAC ENGINE
+            </div>
+            <h3 className="text-base font-bold text-white mb-1.5">Granular Role Control</h3>
+            <p className="text-xs text-zinc-400 leading-relaxed">
+              Mag-assign ng Super Admin, Supervisor, o Staff permissions nang walang kalituhan sa access levels.
             </p>
           </div>
-          <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-sm">
-            <div className="text-cyan-400 font-bold text-sm mb-1">02 • User Directory</div>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              I-manage ang active at suspended accounts mula sa isang centralized database.
+
+          <div className="group p-6 rounded-2xl bg-zinc-900/60 border border-zinc-800/90 hover:border-orange-500/40 transition backdrop-blur-sm">
+            <div className="inline-block px-2.5 py-1 rounded-lg bg-orange-500/10 text-orange-400 font-mono text-xs font-bold mb-3">
+              02 // IDENTITY HUB
+            </div>
+            <h3 className="text-base font-bold text-white mb-1.5">Centralized Directory</h3>
+            <p className="text-xs text-zinc-400 leading-relaxed">
+              I-activate, i-verify, o i-revoke ang user accounts mula sa iisang secure database.
             </p>
           </div>
-          <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 backdrop-blur-sm">
-            <div className="text-teal-300 font-bold text-sm mb-1">03 • Secure Authentication</div>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              Protektadong login flow na direktang nakakonekta sa NestJS API at MySQL.
+
+          <div className="group p-6 rounded-2xl bg-zinc-900/60 border border-zinc-800/90 hover:border-rose-500/40 transition backdrop-blur-sm">
+            <div className="inline-block px-2.5 py-1 rounded-lg bg-rose-500/10 text-rose-400 font-mono text-xs font-bold mb-3">
+              03 // ZERO-TRUST API
+            </div>
+            <h3 className="text-base font-bold text-white mb-1.5">Protected Endpoints</h3>
+            <p className="text-xs text-zinc-400 leading-relaxed">
+              Bawat request ay dumadaan sa NestJS authentication guards at naka-sync sa MySQL.
             </p>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="relative z-10 text-center py-6 text-xs text-slate-400 border-t border-white/10">
-        PinoyPie • Identity & Access Management • {new Date().getFullYear()}
+      <footer className="relative z-10 text-center py-6 text-xs text-zinc-500 border-t border-zinc-900">
+        PinoyPie Access Management • Secured Infrastructure • {new Date().getFullYear()}
       </footer>
     </main>
   );
