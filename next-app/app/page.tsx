@@ -12,10 +12,10 @@ export default function HomePage() {
       <header className="relative z-10 max-w-6xl w-full mx-auto px-6 py-6 flex items-center justify-between border-b border-white/10">
         <div className="flex items-center gap-2.5">
           <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center text-slate-950 font-black shadow-lg shadow-emerald-500/25">
-            AH
+            PP
           </div>
           <span className="text-xl font-extrabold tracking-tight text-white">
-            Access<span className="text-emerald-400">Hub</span>
+            Pinoy<span className="text-emerald-400">Pie</span>
           </span>
         </div>
 
@@ -39,7 +39,7 @@ export default function HomePage() {
       <section className="relative z-10 max-w-5xl mx-auto px-6 text-center my-auto py-16">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-widest bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 mb-6">
           <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-          Identity & Access Management System
+          PinoyPie • Access Management Portal
         </div>
 
         <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight">
@@ -50,7 +50,7 @@ export default function HomePage() {
         </h1>
 
         <p className="mt-5 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-          Centralized platform para sa pamamahala ng user accounts, role assignments, at system security controls sa isang malinis at mabilis na dashboard.
+          Centralized platform ng PinoyPie para sa pamamahala ng user accounts, role assignments, at system security controls sa isang malinis at mabilis na dashboard.
         </p>
 
         {/* CTA Buttons */}
@@ -94,7 +94,7 @@ export default function HomePage() {
 
       {/* Footer */}
       <footer className="relative z-10 text-center py-6 text-xs text-slate-400 border-t border-white/10">
-        AccessHub • Identity & Access Management • {new Date().getFullYear()}
+        PinoyPie • Identity & Access Management • {new Date().getFullYear()}
       </footer>
     </main>
   );
