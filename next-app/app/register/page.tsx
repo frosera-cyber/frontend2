@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { api } from "@/lib/api";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -11,98 +10,120 @@ export default function RegisterPage() {
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
-  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
     setSuccess("");
 
     if (password !== confirmPassword) {
-      setError("Hindi magkapareho ang password at confirm password.");
+      setError("Hindi tugma ang password at confirm password.");
       return;
     }
 
     setLoading(true);
     try {
-      const res = await api.post("/auth/register", { username, password });
-      if (res?.error) {
-        throw new Error(res.error);
+      // PALITAN ITO KUNG IBA ANG ENDPOINT NG NESTJS BACKEND MO (hal. /auth/register o /users)
+      const res = await fetch("https://backend1-1.onrender.com/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username, password }),
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.message || "Nabigo ang pag-register ng account.");
       }
-      setSuccess("Account created! Redirecting to login...");
-      setTimeout(() => router.push("/login"), 1200);
+
+      setSuccess("Matagumpay na nagawa ang PinoyPie access account! Ililipat ka sa login...");
+      setTimeout(() => router.push("/login"), 1500);
     } catch (err: any) {
-      setError(err.message || "May error sa pag-register. Subukan ulit.");
+      setError(err.message || "May error sa pagkonekta sa server.");
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="relative min-h-[calc(100vh-4rem)] overflow-hidden text-white flex items-center justify-center p-4">
-      {/* Makulay na Background Orbs (Aurora Effect) */}
-      <div className="pointer-events-none absolute -top-32 -left-32 h-96 w-96 rounded-full bg-fuchsia-600/30 blur-3xl" />
-      <div className="pointer-events-none absolute top-1/2 -right-32 h-96 w-96 -translate-y-1/2 rounded-full bg-cyan-500/25 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-32 left-1/3 h-96 w-96 rounded-full bg-amber-500/20 blur-3xl" />
+    <main className="min-h-screen bg-[#09090B] text-zinc-100 flex items-center justify-center p-4 sm:p-8 relative overflow-hidden">
+      {/* Subtle Ambient Copper & Amber Glows */}
+      <div className="pointer-events-none absolute -top-24 left-1/4 h-96 w-96 rounded-full bg-amber-500/15 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 right-1/4 h-96 w-96 rounded-full bg-rose-600/15 blur-3xl" />
 
-      {/* Main Glass Card */}
-      <div className="relative z-10 w-full max-w-4xl grid grid-cols-1 md:grid-cols-5 rounded-3xl border border-white/15 bg-white/5 backdrop-blur-2xl shadow-[0_20px_70px_rgba(0,0,0,0.6)] overflow-hidden">
-        {/* Left Panel */}
-        <div className="md:col-span-2 p-8 flex flex-col justify-between bg-gradient-to-br from-violet-600 via-fuchsia-600 to-orange-500 text-white">
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/25 backdrop-blur-md text-xs font-semibold tracking-wide">
-              <span className="h-2 w-2 rounded-full bg-emerald-300 animate-pulse" />
-              LYSANDER PORTAL
+      <div className="relative z-10 w-full max-w-4xl grid grid-cols-1 md:grid-cols-12 rounded-3xl overflow-hidden border border-zinc-800/90 shadow-2xl bg-zinc-950/90 backdrop-blur-xl">
+        {/* Left Branding Panel — Warm Copper, Amber & Crimson */}
+        <div className="md:col-span-5 p-8 sm:p-10 flex flex-col justify-between bg-gradient-to-br from-amber-500 via-orange-600 to-rose-700 text-zinc-950 relative overflow-hidden">
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#09090B_1px,transparent_1px)] [background-size:18px_18px] opacity-15" />
+
+          <div className="relative z-10">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-950/90 text-amber-300 text-[11px] font-bold uppercase tracking-widest shadow-md">
+              <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse" />
+              PINOYPIE ACCESS VAULT
             </div>
 
-            <h2 className="mt-6 text-3xl font-extrabold tracking-tight leading-snug !text-white !bg-none">
-              Build. Connect. Level Up.
+            <h2 className="mt-7 text-3xl sm:text-4xl font-black tracking-tight leading-tight text-zinc-950">
+              Secure Roles. <br />
+              Unified Control.
             </h2>
-            <p className="mt-3 text-sm text-white/90 leading-relaxed">
-              Gumawa ng account para ma-unlock ang iyong personalized workspace at real-time dashboard.
+
+            <p className="mt-4 text-sm font-medium text-zinc-900/90 leading-relaxed">
+              Gumawa ng PinoyPie access account para pamahalaan ang user permissions, role assignments, at system security controls.
             </p>
           </div>
 
-          <div className="mt-8 space-y-3 text-xs text-white/90">
-            <div className="flex items-center gap-2.5 bg-white/15 rounded-xl p-3 backdrop-blur-sm">
-              <span className="text-base">⚡</span>
-              <span>Mabilis at secure na account access</span>
+          <div className="relative z-10 mt-10 space-y-3">
+            <div className="p-3.5 rounded-xl bg-zinc-950/15 border border-zinc-950/15 backdrop-blur-sm flex items-center gap-3 text-xs font-bold text-zinc-950">
+              <span className="h-6 w-6 rounded-lg bg-zinc-950 text-amber-400 flex items-center justify-center font-mono text-[11px]">
+                01
+              </span>
+              Role-Based Access Governance
             </div>
-            <div className="flex items-center gap-2.5 bg-white/15 rounded-xl p-3 backdrop-blur-sm">
-              <span className="text-base">🎨</span>
-              <span>Modern cloud-ready interface</span>
+            <div className="p-3.5 rounded-xl bg-zinc-950/15 border border-zinc-950/15 backdrop-blur-sm flex items-center gap-3 text-xs font-bold text-zinc-950">
+              <span className="h-6 w-6 rounded-lg bg-zinc-950 text-amber-400 flex items-center justify-center font-mono text-[11px]">
+                02
+              </span>
+              Encrypted NestJS & MySQL Auth
             </div>
           </div>
         </div>
 
-        {/* Right Panel */}
-        <div className="md:col-span-3 p-8 sm:p-10 bg-slate-950/60">
-          <div className="mb-6">
-            <h1 className="text-2xl sm:text-3xl font-extrabold bg-gradient-to-r from-cyan-400 via-fuchsia-400 to-amber-300 bg-clip-text text-transparent">
-              Create an Account
-            </h1>
-            <p className="text-sm text-slate-300 mt-1">
-              Fill in your details below to register
-            </p>
+        {/* Right Registration Form Panel */}
+        <div className="md:col-span-7 p-8 sm:p-10 bg-zinc-950 flex flex-col justify-center">
+          <div className="flex items-center justify-between mb-6">
+            <div>
+              <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400 bg-clip-text text-transparent">
+                Request Access Account
+              </h1>
+              <p className="text-xs sm:text-sm text-zinc-400 mt-1">
+                Ilagay ang iyong credentials para mag-register sa PinoyPie
+              </p>
+            </div>
+            <Link
+              href="/"
+              className="text-xs font-semibold text-zinc-400 hover:text-amber-400 transition"
+            >
+              ← Home
+            </Link>
           </div>
 
           {error && (
-            <div className="mb-5 p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 text-sm">
+            <div className="mb-4 p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-medium">
               {error}
             </div>
           )}
 
           {success && (
-            <div className="mb-5 p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-sm">
+            <div className="mb-4 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-medium">
               {success}
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-4 !bg-transparent !border-0 !shadow-none !p-0">
+          <form onSubmit={handleRegister} className="space-y-4 !bg-transparent !border-0 !shadow-none !p-0">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-cyan-300 mb-1.5">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-amber-400 mb-1.5">
                 Username
               </label>
               <input
@@ -110,20 +131,20 @@ export default function RegisterPage() {
                 required
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
-                placeholder="lysander31"
-                className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:border-fuchsia-400 focus:ring-2 focus:ring-fuchsia-500/30 transition"
+                placeholder="hal. juan.delacruz"
+                className="w-full px-4 py-3 text-sm"
               />
             </div>
 
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="block text-xs font-semibold uppercase tracking-wider text-amber-300">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-orange-400">
                   Password
                 </label>
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="text-xs text-slate-400 hover:text-white transition cursor-pointer"
+                  className="text-xs text-zinc-400 hover:text-amber-300 transition cursor-pointer"
                 >
                   {showPassword ? "Hide" : "Show"}
                 </button>
@@ -134,12 +155,12 @@ export default function RegisterPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-500/30 transition"
+                className="w-full px-4 py-3 text-sm"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-emerald-300 mb-1.5">
+              <label className="block text-[11px] font-bold uppercase tracking-wider text-rose-400 mb-1.5">
                 Confirm Password
               </label>
               <input
@@ -148,30 +169,30 @@ export default function RegisterPage() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="w-full px-4 py-2.5 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/30 transition"
+                className="w-full px-4 py-3 text-sm"
               />
             </div>
 
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 px-4 mt-2 rounded-xl bg-gradient-to-r from-violet-600 via-fuchsia-600 to-orange-500 hover:from-violet-500 hover:via-fuchsia-500 hover:to-orange-400 disabled:opacity-50 text-white font-bold tracking-wide shadow-lg shadow-fuchsia-600/30 transition-all transform hover:-translate-y-0.5 cursor-pointer"
+              className="w-full py-3.5 mt-2 text-sm tracking-wide"
             >
-              {loading ? "Creating Account..." : "Register Now →"}
+              {loading ? "Creating Account..." : "Register Access Account →"}
             </button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-slate-400">
-            Already have an account?{" "}
+          <p className="mt-6 text-center text-xs text-zinc-400">
+            Mayroon nang PinoyPie account?{" "}
             <Link
               href="/login"
-              className="font-semibold text-cyan-400 hover:text-cyan-300 underline underline-offset-4"
+              className="font-semibold text-amber-400 hover:text-amber-300 underline underline-offset-4"
             >
-              Login here
+              Sign in dito
             </Link>
           </p>
         </div>
       </div>
-    </div>
+    </main>
   );
 }
