@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
 /* =========================================================
-   AURORA GLASSMORPHISM GLOBAL THEME
+   PINOYPIE — OBSIDIAN COPPER & WARM AMBER GLOBAL THEME
    ========================================================= */
 
 :root {
-  --bg-dark: #070913;
-  --glass-bg: rgba(255, 255, 255, 0.06);
-  --glass-border: rgba(255, 255, 255, 0.14);
-  --accent-cyan: #22d3ee;
-  --accent-fuchsia: #e879f9;
+  --bg-dark: #09090b;
+  --glass-bg: rgba(24, 24, 27, 0.72);
+  --glass-border: rgba(245, 158, 11, 0.18);
   --accent-amber: #fbbf24;
+  --accent-orange: #f97316;
+  --accent-rose: #f43f5e;
 }
 
 body {
   min-height: 100vh;
-  color: #f8fafc;
+  color: #f4f4f5;
   background-color: var(--bg-dark);
   background-image:
-    radial-gradient(circle at 15% 20%, rgba(168, 85, 247, 0.35), transparent 40%),
-    radial-gradient(circle at 85% 30%, rgba(6, 182, 212, 0.30), transparent 45%),
-    radial-gradient(circle at 50% 85%, rgba(249, 115, 22, 0.25), transparent 50%);
+    radial-gradient(circle at 18% 15%, rgba(245, 158, 11, 0.16), transparent 42%),
+    radial-gradient(circle at 82% 25%, rgba(234, 88, 12, 0.14), transparent 45%),
+    radial-gradient(circle at 50% 90%, rgba(244, 63, 94, 0.12), transparent 50%);
   background-attachment: fixed;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   overflow-x: hidden;
@@ -34,15 +34,7 @@ form,
   -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--glass-border) !important;
   border-radius: 1.25rem;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-}
-
-h1, h2 {
-  background: linear-gradient(90deg, #38bdf8, #e879f9, #fbbf24);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent !important;
-  font-weight: 800;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
 }
 
 input[type="text"],
@@ -51,34 +43,34 @@ input[type="password"],
 input[type="number"],
 textarea,
 select {
-  background: rgba(15, 23, 42, 0.75) !important;
-  border: 1px solid rgba(255, 255, 255, 0.16) !important;
-  color: #ffffff !important;
+  background: rgba(9, 9, 11, 0.85) !important;
+  border: 1px solid rgba(161, 161, 170, 0.22) !important;
+  color: #fafafa !important;
   border-radius: 0.75rem !important;
   transition: all 0.25s ease;
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #94a3b8 !important;
+  color: #71717a !important;
 }
 
 input:focus,
 textarea:focus,
 select:focus {
   outline: none !important;
-  border-color: #e879f9 !important;
-  box-shadow: 0 0 0 3px rgba(232, 121, 249, 0.25) !important;
+  border-color: #f59e0b !important;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.22) !important;
 }
 
 button[type="submit"],
 .btn-primary {
-  background: linear-gradient(135deg, #6e49ad, #db2777, #f97316) !important;
-  color: #ffffff !important;
-  font-weight: 700 !important;
+  background: linear-gradient(135deg, #f59e0b, #ea580c, #e11d48) !important;
+  color: #09090b !important;
+  font-weight: 800 !important;
   border: none !important;
   border-radius: 0.75rem !important;
-  box-shadow: 0 10px 25px rgba(161, 73, 113, 0.35);
+  box-shadow: 0 10px 25px rgba(234, 88, 12, 0.32);
   transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
   cursor: pointer;
 }
@@ -86,8 +78,8 @@ button[type="submit"],
 button[type="submit"]:hover,
 .btn-primary:hover {
   transform: translateY(-2px);
-  filter: brightness(1.1);
-  box-shadow: 0 14px 30px rgba(219, 39, 119, 0.5);
+  filter: brightness(1.08);
+  box-shadow: 0 14px 30px rgba(245, 158, 11, 0.45);
 }
 
 button[type="submit"]:disabled {
@@ -96,25 +88,15 @@ button[type="submit"]:disabled {
   cursor: not-allowed;
 }
 
-a {
-  color: #38bdf8;
-  transition: color 0.2s ease, text-shadow 0.2s ease;
-}
-
-a:hover {
-  color: #f0abfc;
-  text-shadow: 0 0 12px rgba(240, 171, 252, 0.5);
-}
-
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #070913;
+  background: #09090b;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #8b5cf6, #ec4899);
+  background: linear-gradient(180deg, #f59e0b, #ea580c);
   border-radius: 9999px;
 }
