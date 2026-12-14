@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { api } from "@/lib/api";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -26,22 +27,15 @@ export default function RegisterPage() {
 
     setLoading(true);
     try {
-      // PALITAN ITO KUNG IBA ANG ENDPOINT NG NESTJS BACKEND MO (hal. /auth/register o /users)
-      const res = await fetch("https://backend1-1.onrender.com/auth/register", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password }),
-      });
-
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(data.message || "Nabigo ang pag-register ng account.");
+      const res = await api.post("/auth/register", { username, password });
+      if (res?.error) {
+        throw new Error(res.error);
       }
 
       setSuccess("Matagumpay na nagawa ang PinoyPie access account! Ililipat ka sa login...");
       setTimeout(() => router.push("/login"), 1500);
     } catch (err: any) {
-      setError(err.message || "May error sa pagkonekta sa server.");
+      setError(err.message || "Nabigo ang pag-register ng account.");
     } finally {
       setLoading(false);
     }
